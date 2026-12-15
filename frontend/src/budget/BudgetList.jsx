@@ -1,32 +1,30 @@
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./BudgetList.css";
-import { BASE_URL } from "../components/BackendUrl";
+// import { BASE_URL } from "../components/BackendUrl";
+import api from "../components/tokenCheck";
+import { ExpenseContext } from "../components/ContextProvider";
 
 function BudgetList() {
-    const [budget, setBudget] = useState([]);
+    const { budget, fetchBudget } = useContext(ExpenseContext);
+    // const [budget, setBudget] = useState([]);
     const [loading, setLoading] = useState(true);
     const randomNumber = Math.floor(Math.random() * 3000) + 200;
-
     const navigate = useNavigate();
-    const ApiUrl = `${BASE_URL}/api/budgets`;
+    const token = localStorage.getItem("token");
 
-    const fetchBudget = async () => {
-        const token = localStorage.getItem("token");
-        if (!token) {
-            return;
-        }
-        const budgets = await axios.get(`${BASE_URL}/api/budgets`,
-            {
-                headers: {
-                    Authorization: token
-                }
-            }
-        );
-        setBudget(budgets.data);
-        // console.log(budgets.data);
-    };
+    // const ApiUrl = `${BASE_URL}/api/budgets`;
+
+    // const fetchBudget = async () => {
+    //     const token = localStorage.getItem("token");
+    //     if (!token) {
+    //         return;
+    //     }
+    //     const budgets = await api.get(`/api/budgets`);
+    //     setBudget(budgets.data);
+    //     // console.log(budgets.data);
+    // };
 
     useEffect(() => {
         fetchBudget();
@@ -40,16 +38,12 @@ function BudgetList() {
     }, []);
 
     const deleteBudget = async (id) => {
-        const dltBudget = await axios.delete(`${ApiUrl}/${id}`, {
-            headers: {
-                Authorization: token
-            }
-        });
-        console.log(dltBudget);
+        const dltBudget = await api.delete(`/api/budgets/${id}`);
+        // console.log(dltBudget);
         fetchBudget();
     };
 
-    const token = localStorage.getItem("token");
+
     return (
         token ? (<div className="budgetPage">
             {/* Heading */}

@@ -1,40 +1,38 @@
-import axios from 'axios';
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-// import { Link } from 'react-router-dom';
 import './AddBudget.css'
-import { BASE_URL } from '../components/BackendUrl';
+// import { BASE_URL } from '../components/BackendUrl';
+import api from "../components/tokenCheck";
+import { ExpenseContext } from '../components/ContextProvider';
+
 function EditBudget() {
+    const { budget, fetchBudget } = useContext(ExpenseContext);
     const [category, setCategory] = useState("");
     const [amount, setAmount] = useState(null);
     const { id } = useParams();
     const navigate = useNavigate();
-    const ApiUrl = `${BASE_URL}/api/budgets`;
+    // const ApiUrl = `${BASE_URL}/api/budgets`;
     const handleCategory = (e) => {
-        // console.log(e.target.value);
         setCategory(e.target.value);
     }
     const handleAmount = (e) => {
         setAmount(e.target.value);
-        // console.log(e.target.value);
     }
-    const fetchBudget = async () => {
-        const token = localStorage.getItem("token");
-        if (!token) {
-            return;
-        }
-        const budget = await axios.get(`${ApiUrl}/${id}`,
-            {
-                headers: {
-                    Authorization: token
-                }
-            }
-        );
-        setCategory(budget.data.category);
-        setAmount(budget.data.amount);
-    }
+    // const fetchBudget = async () => {
+    //     const token = localStorage.getItem("token");
+    //     if (!token) {
+    //         return;
+    //     }
+    //     const budget = await api.get(`/api/budgets/${id}`);
+    //     setCategory(budget.data.category);
+    //     setAmount(budget.data.amount);
+    // }
+
+
     useEffect(() => {
         fetchBudget();
+        setCategory(budget.category);
+        setAmount(budget.amount);
     }, [])
 
     const updateBudget = async () => {
@@ -42,15 +40,10 @@ function EditBudget() {
         if (!token) {
             return;
         }
-        const updatedBdg = await axios.put(`${ApiUrl}/${id}`,
+        const updatedBdg = await api.put(`/api/budgets/${id}`,
             {
                 category,
                 amount
-            },
-            {
-                headers: {
-                    Authorization: token
-                }
             }
         );
         navigate("/budgets/list");

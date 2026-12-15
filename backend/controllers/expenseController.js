@@ -3,7 +3,7 @@ const Expense = require("../models/expense");
 const getAllExpense = async (req, res) => {
     try {
         const allExp = await Expense.find({ userId: req.user._id });
-        res.json(allExp);
+        res.status(200).json(allExp);
     } catch (err) {
         res.status(500).json({ message: err });
     }
@@ -17,7 +17,7 @@ const addExpense = async (req, res) => {
             title,
             expenseAmt
         });
-        res.json(exp);
+        res.status(201).json(exp);
     } catch (err) {
         res.status(500).json({ message: err });
     }
@@ -44,7 +44,7 @@ const editExpense = async (req, res) => {
         if (!newExp) {
             return res.status(404).json({ message: "Expense Not Found" });
         }
-        res.json(newExp);
+        res.status(201).json(newExp);
     } catch (err) {
         res.status(500).json({ message: err });
     }
@@ -55,10 +55,10 @@ const dltExpense = async (req, res) => {
         const { id } = req.params;
         const dltExp = await Expense.findOneAndDelete({ _id: id, userId: req.user._id });
         if (!dltExp) {
-            return res.json({ message: "Expense Not Found" });
+            return res.status(404).json({ message: "Expense Not Found" });
         }
 
-        res.json({ message: "Expense Deleted SuccessFully", dltExp });
+        res.status(200).json({ message: "Expense Deleted SuccessFully", dltExp });
     } catch (err) {
         res.status(500).json({ message: err });
     }
@@ -75,7 +75,7 @@ const searchExpense = async (req, res) => {
                 $options: "i",
             },
         })
-        res.json(expense);
+        res.status(200).json(expense);
     } catch (err) {
         res.status(500).json({ message: err });
     }

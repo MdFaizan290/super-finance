@@ -9,6 +9,7 @@ import {
 import { useEffect } from 'react';
 import { useState } from 'react';
 import StockNews from './invest/StockNews';
+import api from "./components/tokenCheck";
 
 function Home() {
     const { expense, budget, goal, fetchExpense, fetchBudget, fetchGoal } = useContext(ExpenseContext);
@@ -246,7 +247,7 @@ function Home() {
                             data={pieDataGoals} layout="vertical"
                             margin={{ top: 20, right: 30, left: 30, bottom: 20 }}
                         >
-                            <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" horizontal={false}/>
+                            <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" horizontal={false} />
                             <XAxis type="number" tickFormatter={formatAmount} axisLine={false} tickLine={false} tick={{ fill: "#64748B", fontSize: 12 }} />
                             <YAxis type="category" dataKey="name" width={50} axisLine={false} tickLine={false}
                                 tick={{ fill: "#64748B", fontSize: 12 }} />

@@ -11,7 +11,7 @@ module.exports.showAllBgt = async (req, res) => {
         // if (!user) return res.status(401).json({ message: "User Not Found" });
 
         const budgets = await Budget.find({ userId: req.user._id });
-        res.json(budgets);
+        res.status(200).json(budgets);
         // res.send("All Budget Route");
     } catch (err) {
         res.status(500).json({ message: err });
@@ -35,11 +35,11 @@ module.exports.addNewBgt = async (req, res) => {
             amount: amount
         });
         await addBudget.save();
-        res.status(200).json({ message: "Budget Added" });
+        res.status(201).json({ message: "Budget Added" });
     } catch (err) {
         res.status(500).json({ message: err });
     }
-} 
+}
 // Show Single Budget 
 module.exports.showBgt = async (req, res) => {
     // res.send("Single Budget Route");
@@ -53,9 +53,9 @@ module.exports.showBgt = async (req, res) => {
         const id = req.params.id;
         const budget = await Budget.findOne({ _id: id, userId: req.user._id });
         if (!budget) {
-            return res.json({ message: "No Budget Found" });
+            return res.status(404).json({ message: "No Budget Found" });
         }
-        res.json(budget);
+        res.status(200).json(budget);
     } catch (err) {
         res.status(500).json({ message: err });
     }
@@ -94,7 +94,7 @@ module.exports.editBgt = async (req, res) => {
         if (!newBudget) {
             return res.status(404).json({ message: "Budget Not Found" });
         }
-        res.json(newBudget);
+        res.status(201).json(newBudget);
     } catch (err) {
         res.status(500).json({ message: err });
     }
@@ -112,9 +112,9 @@ module.exports.deleteBgt = async (req, res) => {
         const { id } = req.params;
         const dltBudget = await Budget.findOneAndDelete({ _id: id, userId: req.user._id });
         if (!dltBudget) {
-            return res.json({ message: "Budget Not Found" });
+            return res.status(404).json({ message: "Budget Not Found" });
         }
-        res.json({ message: "Budget Deleted Successfully", dltBudget });
+        res.status(200).json({ message: "Budget Deleted Successfully", dltBudget });
     } catch (err) {
         res.status(500).json({ message: err });
     }

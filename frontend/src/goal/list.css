@@ -41,6 +41,7 @@
     margin: 0 auto 15px;
     border: none;
     border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.5);
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
     transition:
         transform 0.2s ease,
@@ -51,6 +52,7 @@
 .goal-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    background-color: rgba(255, 255, 255, 1);
 }
 
 /* Card body */

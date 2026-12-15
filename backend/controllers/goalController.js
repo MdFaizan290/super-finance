@@ -4,7 +4,7 @@ const Goal = require("../models/goal");
 module.exports.showAll = async (req, res) => {
     try {
         const goals = await Goal.find({ userId: req.user._id });
-        res.json(goals);
+        res.status(200).json(goals);
     } catch (err) {
         res.status(500).json({ message: err });
     }
@@ -19,7 +19,7 @@ module.exports.addGoal = async (req, res) => {
             targetAmount,
             currentAmount,
         });
-        res.status(200).json({ message: "Goal Added", addGoal });
+        res.status(201).json({ message: "Goal Added", addGoal });
     } catch (err) {
         res.status(500).json({ message: err });
     }
@@ -31,9 +31,9 @@ module.exports.showGoal = async (req, res) => {
         const { id } = req.params;
         const goal = await Goal.findOne({ _id: id, userId: req.user._id });
         if (!goal) {
-            return res.json({ message: "No Goal Found" });
+            return res.status(404).json({ message: "No Goal Found" });
         }
-        res.json(goal);
+        res.status(200).json(goal);
     } catch (err) {
         res.status(500).json({ message: err });
     }
@@ -60,7 +60,7 @@ module.exports.editGoal = async (req, res) => {
         if (!newGoal) {
             return res.status(404).json({ message: "Goal Not Found" });
         }
-        res.json(newGoal);
+        res.status(201).json(newGoal);
     } catch (err) {
         res.status(500).json({ message: err });
     }
@@ -73,11 +73,11 @@ module.exports.editSaving = async (req, res) => {
         const goal = await Goal.findById(id);
         const newAmt = goal.currentAmount + Number(currentAmount);
         if (newAmt > goal.targetAmount) {
-            return res.json({ message: "Target Amount exceeded," });
+            return res.status(304).json({ message: "Target Amount exceeded" });
         }
         goal.currentAmount = newAmt;
         await goal.save();
-        res.json(goal);
+        res.status(201).json(goal);
     } catch (err) {
         res.status(500).json({ message: err });
     }
@@ -88,9 +88,9 @@ module.exports.deleteGoal = async (req, res) => {
         const id = req.params.id;
         const dltGoal = await Goal.findOneAndDelete({ _id: id, userId: req.user._id });
         if (!dltGoal) {
-            return res.json({ message: "No Goal To Delete" });
+            return res.status(404).json({ message: "No Goal To Delete" });
         }
-        res.json({ message: "Goal Deleted Succesfully", dltGoal });
+        res.status(201).json({ message: "Goal Deleted Succesfully", dltGoal });
     } catch (err) {
         res.status(500).json({ message: err });
     }

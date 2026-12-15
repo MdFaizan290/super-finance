@@ -3,26 +3,28 @@ import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
 import "./list.css";
 import { BASE_URL } from "../components/BackendUrl";
+import { useContext } from "react";
+import { ExpenseContext } from "../components/ContextProvider";
 
 function GoalList() {
-    const [goals, setGoals] = useState([]);
+    const { goal, fetchGoal } = useContext(ExpenseContext);
     const [loading, setLoading] = useState(true);
     const ApiUrl = `${BASE_URL}/api/goals`;
     const randomNumber = Math.floor(Math.random() * 5000) + 200;
 
     const navigate = useNavigate();
-    const fetchGoal = async () => {
-        const token = localStorage.getItem("token");
-        if (!token) {
-            return;
-        }
-        const allGoal = await axios.get(ApiUrl, {
-            headers: {
-                Authorization: token
-            }
-        });
-        setGoals(allGoal.data);
-    };
+    // const fetchGoal = async () => {
+    //     const token = localStorage.getItem("token");
+    //     if (!token) {
+    //         return;
+    //     }
+    //     const allGoal = await axios.get(ApiUrl, {
+    //         headers: {
+    //             Authorization: token
+    //         }
+    //     });
+    //     setGoals(allGoal.data);
+    // };
     useEffect(() => {
         fetchGoal();
     }, []);
@@ -73,12 +75,12 @@ function GoalList() {
                         </div>
                     ))}
                 </>
-            ) : goals.length === 0 ? (<p className="no-goals">No Goals</p>) : (
-                goals.map((goal) => (
+            ) : goal.length === 0 ? (<p className="no-goals">No Goals</p>) : (
+                goal.map((goal) => (
                     <div
                         key={goal._id} className="goal-card"
                         style={{
-                            backgroundColor: goal.currentAmount === goal.targetAmount ? "#a5fdba" : "rgb(244, 244, 186)"
+                            backgroundColor: goal.currentAmount === goal.targetAmount && "#a5fdba"
                         }}
                     >
                         <div className="goal-card-body">

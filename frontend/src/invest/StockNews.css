@@ -23,7 +23,8 @@
 }
 
 .article .image {
-    display: block;
+    display: block; 
+    object-fit: cover;
     margin: auto;
     width: 60%;
     border-radius: 1rem;

@@ -104,7 +104,8 @@ input:focus {
 }
 
 .cardBody {
-    background-color: rgba(218, 199, 175, 0.5);
+    /* background-color: rgba(218, 199, 175, 0.5); */
+    background-color: rgba(255, 255, 255, 0.7);
     width: 100%;
     min-height: 180px;
     padding: 25px;
@@ -122,6 +123,7 @@ input:focus {
 
 .cardBody:hover {
     box-shadow: 0 0 10px 4px rgba(0, 0, 0, 0.6);
+    background-color: rgba(255, 255, 255, 1);
 }
 
 .expBtn {
@@ -562,7 +564,7 @@ input:focus {
     background: #eaa7a7;
 }
 
-::-webkit-scrollbar-thumb { 
+::-webkit-scrollbar-thumb {
     background: #797878;
     border-radius: 10px;
 }

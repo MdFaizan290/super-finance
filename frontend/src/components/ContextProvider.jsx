@@ -1,6 +1,7 @@
 import React, { createContext, useEffect, useState } from "react";
 import axios from "axios";
 import { BASE_URL } from "./BackendUrl";
+import api from "./tokenCheck";
 
 export const ExpenseContext = createContext([]);
 
@@ -20,15 +21,17 @@ function ContextProvider({ children }) {
                 setUserDetail(null);
                 return;
             }
-            const user = await axios.get(`${ApiUrl}/user`, {
-                headers: {
-                    Authorization: token
-                }
-            });
+            const user = await api.get(`${ApiUrl}/user`
+                // {
+                //     headers: {
+                //         Authorization: token
+                //     }
+                // }
+            );
             // console.log(user.data);
             // console.log(user.data.name);
             setUserDetail(user.data);
-        } catch (error) {   
+        } catch (error) {
             console.log(error);
             setUserDetail(null);
         }
@@ -73,13 +76,7 @@ function ContextProvider({ children }) {
         if (!token) {
             return;
         }
-        const budgets = await axios.get(`${BASE_URL}/api/budgets`,
-            {
-                headers: {
-                    Authorization: token
-                }
-            }
-        );
+        const budgets = await api.get(`/api/budgets`);
         setBudget(budgets.data);
         // console.log(budgets.data);
     };
@@ -92,7 +89,7 @@ function ContextProvider({ children }) {
     }, []);
 
     return (
-        <ExpenseContext.Provider value={{ expense, fetchExpense, budget, fetchBudget, goal, fetchGoal, userDetail, setUserDetail, fetchUser }}>
+        <ExpenseContext.Provider value={{ expense, setExpense, fetchExpense, budget, fetchBudget, goal, fetchGoal, userDetail, setUserDetail, fetchUser }}>
             {children}
         </ExpenseContext.Provider>
     );

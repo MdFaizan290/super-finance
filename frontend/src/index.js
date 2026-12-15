@@ -55,9 +55,7 @@ root.render(
         <Route path='/*' element={<PageNotFound />} />
 
       </Routes>
-
       <Footer />
-
     </ContextProvider>
   </BrowserRouter>
 );

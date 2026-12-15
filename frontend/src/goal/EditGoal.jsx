@@ -3,6 +3,8 @@ import axios from 'axios';
 import { useParams, useNavigate } from 'react-router-dom';
 import "./AddGoal.css";
 import { BASE_URL } from '../components/BackendUrl';
+import { useContext } from 'react';
+import { ExpenseContext } from '../components/ContextProvider';
 
 function EditGoal() {
     const [title, setTitle] = useState("");

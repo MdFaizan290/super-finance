@@ -3,12 +3,15 @@ import { Link, useNavigate } from "react-router-dom";
 import "./Expense.css";
 import axios from 'axios';
 import { BASE_URL } from '../components/BackendUrl';
+import { useContext } from 'react';
+import { ExpenseContext } from '../components/ContextProvider';
 // import { ExpenseContext } from "../ContextProvider";
 
 function Expense() {
+    const { expense, setExpense, fetchExpense } = useContext(ExpenseContext);
     const [title, setTitle] = useState("");
     const [expenseAmt, setExpenseAmt] = useState(null);
-    const [expense, setExpense] = useState([]);
+    // const [expenses, setExpenses] = useState([]);
     const [editId, setEditId] = useState(null);
     const [keyword, setKeyword] = useState("");
     const [loading, setLoading] = useState(true);
@@ -55,20 +58,20 @@ function Expense() {
         return amt;
     }
 
-    const fetchExpense = async () => {
-        const token = localStorage.getItem("token");
-        if (!token) {
-            return;
-        }
-        const exp = await axios.get(ApiUrl,
-            {
-                headers: {
-                    Authorization: token
-                }
-            }
-        );
-        setExpense(exp.data);
-    }
+    // const fetchExpense = async () => {
+    //     const token = localStorage.getItem("token");
+    //     if (!token) {
+    //         return;
+    //     }
+    //     const exp = await axios.get(ApiUrl,
+    //         {
+    //             headers: {
+    //                 Authorization: token
+    //             }
+    //         }
+    //     );
+    //     setExpense(exp.data);
+    // }
     useEffect(() => {
         fetchExpense();
     }, []);

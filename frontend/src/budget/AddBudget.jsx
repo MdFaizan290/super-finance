@@ -1,14 +1,14 @@
 import React, { useState } from "react";
 import "./AddBudget.css";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { BASE_URL } from "../components/BackendUrl";
+// import { BASE_URL } from "../components/BackendUrl";
+import api from "../components/tokenCheck";
 
 export default function AddBudget() {
     const [category, setCategory] = useState("");
     const [amount, setAmount] = useState(null);
     const navigate = useNavigate();
-    const ApiUrl = `${BASE_URL}/api/budgets`;
+    // const ApiUrl = `${BASE_URL}/api/budgets`;
     const handleCategory = (e) => {
         // console.log(e.target.value);
         setCategory(e.target.value);
@@ -23,15 +23,10 @@ export default function AddBudget() {
             alert("Enter All Fields");
             return;
         }
-        const addData = await axios.post(ApiUrl,
+        const addData = await api.post("/api/budgets",
             {
                 category: category,
                 amount: amount
-            },
-            {
-                headers: {
-                    Authorization: token
-                }
             });
         console.log(`Data Added ${addData.data}`);
         navigate("/budgets/list")

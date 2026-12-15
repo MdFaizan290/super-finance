@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ExpenseContext } from "./ContextProvider";
 import "./Navbar.css";
 import { BASE_URL } from './BackendUrl';
+import api from "./tokenCheck";
+
 
 function Navbar() {
     const { userDetail, fetchUser, setUserDetail, } = useContext(ExpenseContext);
@@ -42,66 +44,31 @@ function Navbar() {
             const formData = new FormData();
             formData.append("image", file);
 
-            const response = await fetch(
-                `${BASE_URL}/api/user/profile-image`,
-                {
-                    method: "PUT",
-                    headers: {
-                        Authorization: token
-                    },
-                    body: formData
-                }
+            const response = await api.put(`${BASE_URL}/api/user/profile-image`,
+                formData
             );
 
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Image upload failed");
-            }
-
             // Store the Cloudinary URL in React state
-            setProfileImage(data.image.url);
+            setProfileImage(response.data.image.url);
+            setUserDetail((prev) => ({
+                ...prev,
+                image: response.data.image,
+            }));
+
             alert("Profile image uploaded successfully!");
         } catch (error) {
-            console.error("Image upload error:", error);
-            alert(error.message || "Unable to upload image.");
+            // The interceptor handles 401 responses.
+            if (error.response?.status === 401) return;
+            alert(error.response?.data?.message || "Unable to upload image.");
+
         } finally {
             // Allows selecting the same file again
             event.target.value = "";
         }
     };
-
-
-    // const handleImageUpload = (event) => {
-    //     const file = event.target.files[0];
-
-    //     if (!file) return;
-
-    //     if (!file.type.startsWith("image/")) {
-    //         alert("Please select a valid image.");
-    //         return;
-    //     }
-
-    //     // Limit image size to 2 MB
-    //     if (file.size > 2 * 1024 * 1024) {
-    //         alert("Image size must be less than 2 MB.");
-    //         event.target.value = "";
-    //         return;
-    //     }
-
-    //     const reader = new FileReader();
-    //     reader.onloadend = () => {
-    //         const imageData = reader.result;
-    //         try {
-    //             localStorage.setItem("profileImage", imageData);
-    //             setProfileImage(imageData);
-    //         } catch (error) {
-    //             alert("Unable to save the image. Please choose a smaller image.");
-    //         }
-    //     };
-
-    //     reader.readAsDataURL(file);
-    // };
+    useEffect(() => {
+        fetchUser();
+    }, []);
 
     // const profileRef = useRef(null);
     // useEffect(() => {
@@ -133,6 +100,8 @@ function Navbar() {
     //     console.log("Navbar User : ", userDetail);
     // }, [userDetail]);
 
+    // console.log(userDetail?.image.url);
+    // console.log(profileImage)
     const token = localStorage.getItem("token");
     return (
         // <div ref={profileRef}>
@@ -179,7 +148,7 @@ function Navbar() {
 
                 {token ? (
                     <button className="navProfile" onClick={() => setSidebarOpen(true)} aria-label="Open account sidebar">
-                        <img src={profileImage ? profileImage :"/profile.jpg"} alt="Profile" />
+                        <img src={userDetail?.image.url || "/profile.jpg"} alt="Profile" />
                         <span>{userDetail?.name || "My Account"}</span>
                         {/* <i className="fa-solid fa-chevron-down"></i> */}
                     </button>
@@ -209,7 +178,7 @@ function Navbar() {
 
                                 <div className="profileImageWrapper">
                                     <img
-                                        src={profileImage ? profileImage :"/profile.jpg"}
+                                        src={userDetail?.image.url || "/profile.jpg"}
                                         alt="Profile"
                                         className="sidebarProfileImage"
                                         onClick={() => setShowFullImage(true)}
@@ -375,7 +344,7 @@ function Navbar() {
                     </button>
 
                     <img
-                        src={profileImage ? profileImage : "/profile.jpg"}
+                        src={userDetail?.image.url || "/profile.jpg"}
                         alt="Full profile"
                         className="fullProfileImage"
                         onClick={(e) => e.stopPropagation()}

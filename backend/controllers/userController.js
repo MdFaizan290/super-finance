@@ -2,16 +2,6 @@ const User = require("../models/user");
 const bcrypt = require("bcrypt");
 const crypto = require("crypto");
 
-// const getUser = async (req, res) => {
-//     try {
-//         const { id } = req.params;
-//         const user = await User.findById(id);
-//         res.status(200).json(user);
-//     } catch (error) {
-//         res.status(500).json({ message: `${error} / User Not Found` });
-//     }
-// }
-
 const getUser = async (req, res) => {
     try {
         const token = req.headers.authorization;
@@ -33,12 +23,6 @@ const getUser = async (req, res) => {
 const profileImage = async (req, res) => {
     try {
         const token = req.headers.authorization;
-        // if (!authHeader || !authHeader.startsWith("Bearer ")) {
-        //     return res.status(401).json({ message: "Unauthorized" });
-        // }
-
-        // Extract the token from "Bearer <token>"
-        // const token = authHeader.split(" ")[1];
         const user = await User.findOne({ token });
         if (!user) {
             return res.status(401).json({ message: "Invalid token or user not found" });
@@ -87,7 +71,7 @@ const register = async (req, res) => {
         await newUser.save();
         // const profile = new Profile({ userId: newUser._id });
         // await profile.save();
-        return res.json({ message: "User Created" });
+        return res.status(201).json({ message: "User Created" });
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
@@ -109,7 +93,7 @@ const login = async (req, res) => {
         }
         const token = crypto.randomBytes(32).toString("hex");
         await User.updateOne({ _id: user._id }, { token });
-        return res.json({ token: token });
+        return res.status(200).json({ token: token });
     } catch (error) {
         return res.status(500).json({ message: error.message });
     }

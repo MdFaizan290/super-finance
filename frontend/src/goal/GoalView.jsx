@@ -10,7 +10,7 @@ function GoalView() {
     const [addAmount, setAddAmount] = useState(false);
     const [saving, setSaving] = useState(null);
     const ApiUrl = `${BASE_URL}/api/goals`;
-
+ 
     const handleSaving = (e) => {
         setSaving(e.target.value);
         console.log(e.target.value);

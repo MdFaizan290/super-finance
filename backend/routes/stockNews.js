@@ -6,10 +6,7 @@ const router = express.Router();
 
 router.get("/", async (req, res) => {
     try {
-        const page = Math.max(
-            1,
-            parseInt(req.query.page, 10) || 1
-        );
+        const page = Math.max(1, parseInt(req.query.page, 10) || 1);
 
         const response = await axios.get(
             "https://api.marketaux.com/v1/news/all",
@@ -27,22 +24,14 @@ router.get("/", async (req, res) => {
             }
         );
 
-        res.json({
+        res.status(200).json({
             articles: response.data.data || [],
             page,
-            totalPages: response.data.meta?.found
-                ? Math.ceil(response.data.meta.found / 3)
-                : null,
+            totalPages: response.data.meta?.found ? Math.ceil(response.data.meta.found / 3) : null,
         });
     } catch (error) {
-        console.error(
-            "Marketaux error:",
-            error.response?.data || error.message
-        );
-
-        res.status(500).json({
-            message: "Unable to fetch stock news",
-        });
+        // console.error("Marketaux error:", error.response?.data || error.message);
+        res.status(500).json({ message: "Unable to fetch stock news", });
     }
 });
 
